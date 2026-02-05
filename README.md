@@ -272,3 +272,4 @@ Si tienes preguntas o sugerencias, siéntete libre de abrir un issue en el repos
 ---
 
 **Última actualización**: Febrero 2026
+# miApi
