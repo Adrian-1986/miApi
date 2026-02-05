@@ -27,12 +27,12 @@ function App() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
+    <div className="flex flex-col min-h-screen bg-transparent">
       {/* Navegación */}
-      <nav className="bg-white shadow-md sticky top-0 z-50">
+      <nav className="bg-black/70 backdrop-blur shadow-md sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <h1
-            className="text-2xl font-bold text-blue-600 cursor-pointer hover:text-blue-700 transition"
+            className="text-2xl font-bold text-white cursor-pointer hover:text-yellow-300 transition"
             onClick={() => navigateTo('home')}
           >
             🪄 HP API
@@ -42,8 +42,8 @@ function App() {
               onClick={() => navigateTo('home')}
               className={`px-4 py-2 rounded-lg font-semibold transition ${
                 currentPage === 'home'
-                  ? 'bg-blue-500 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
+                  ? 'bg-yellow-600 text-red-100'
+                  : 'text-red-200 hover:bg-white/10'
               }`}
             >
               Inicio
@@ -52,8 +52,8 @@ function App() {
               onClick={() => navigateTo('characters')}
               className={`px-4 py-2 rounded-lg font-semibold transition ${
                 currentPage === 'characters'
-                  ? 'bg-blue-500 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
+                  ? 'bg-yellow-600 text-red-100'
+                  : 'text-red-200 hover:bg-white/10'
               }`}
             >
               Personajes
@@ -62,8 +62,8 @@ function App() {
               onClick={() => navigateTo('spells')}
               className={`px-4 py-2 rounded-lg font-semibold transition ${
                 currentPage === 'spells'
-                  ? 'bg-blue-500 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
+                  ? 'bg-yellow-600 text-red-100'
+                  : 'text-red-200 hover:bg-white/10'
               }`}
             >
               Hechizos

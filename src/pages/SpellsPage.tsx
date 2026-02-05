@@ -17,7 +17,7 @@ export function SpellsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-transparent flex flex-col">
       <Header
         title="Hechizos Mágicos"
         subtitle="Descubre los hechizos más poderosos del mundo mágico"
@@ -31,7 +31,7 @@ export function SpellsPage() {
             placeholder="Buscar hechizo por nombre..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full px-4 py-2 border border-white/20 bg-black/40 text-white placeholder-white/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500"
           />
         </div>
 
@@ -44,7 +44,7 @@ export function SpellsPage() {
         {/* Mostrar datos */}
         {!loading && !error && filteredSpells.length > 0 && (
           <>
-            <p className="text-gray-600 mb-6">
+            <p className="text-white/80 mb-6">
               Se encontraron <span className="font-bold">{filteredSpells.length}</span> hechizos
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -58,7 +58,7 @@ export function SpellsPage() {
         {/* Sin resultados */}
         {!loading && !error && filteredSpells.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-500 text-lg">No se encontraron hechizos.</p>
+            <p className="text-white/70 text-lg">No se encontraron hechizos.</p>
           </div>
         )}
       </Container>

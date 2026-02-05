@@ -8,8 +8,8 @@ interface ErrorProps {
  */
 export function Error({ message = 'Ocurrió un error', onRetry }: ErrorProps) {
   return (
-    <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 my-4">
-      <p className="font-bold">Error</p>
+    <div className="bg-red-900/60 border-l-4 border-red-400 text-white p-4 my-4">
+      <p className="font-bold text-white">Error</p>
       <p>{message}</p>
       {onRetry && (
         <button

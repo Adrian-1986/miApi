@@ -13,12 +13,16 @@ export function HomePage() {
 
   // Filtrar personajes según la pestaña activa
   let filteredCharacters =
-    characters?.slice(0, 6) || []; // Mostrar solo 6 en la página principal
+    characters?.filter((char) => Boolean(char.image)).slice(0, 6) || []; // Mostrar solo 6 en la página principal
 
   if (activeTab === 'students') {
-    filteredCharacters = characters?.filter((char) => char.hogwartsStudent).slice(0, 6) || [];
+    filteredCharacters = characters
+      ?.filter((char) => char.hogwartsStudent && Boolean(char.image))
+      .slice(0, 6) || [];
   } else if (activeTab === 'staff') {
-    filteredCharacters = characters?.filter((char) => char.hogwartsStaff).slice(0, 6) || [];
+    filteredCharacters = characters
+      ?.filter((char) => char.hogwartsStaff && Boolean(char.image))
+      .slice(0, 6) || [];
   }
 
   const tabOptions = [
@@ -28,7 +32,7 @@ export function HomePage() {
   ] as const;
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-transparent flex flex-col">
       {/* Encabezado Principal */}
       <Header
         title="Harry Potter API Explorer"
@@ -37,21 +41,21 @@ export function HomePage() {
 
       <Container className="flex-1">
         {/* Sección destacada */}
-        <div className="bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-lg p-8 mb-12 shadow-lg">
+        <div className="bg-black/60 text-white rounded-lg p-8 mb-12 shadow-lg border border-yellow-500/20">
           <h2 className="text-3xl font-bold mb-4">🧙‍♂️ ¡Bienvenido al mundo mágico!</h2>
-          <p className="text-lg mb-4">
+          <p className="text-lg mb-4 text-white/80">
             Descubre información detallada sobre personajes, hechizos mágicos y todo lo relacionado con el universo de Harry Potter.
           </p>
           <div className="flex gap-4 flex-wrap">
             <a
               href="#characters"
-              className="bg-white text-purple-600 px-6 py-2 rounded font-semibold hover:bg-gray-100 transition"
+              className="bg-red-600 text-white px-6 py-2 rounded font-semibold hover:bg-red-500 transition"
             >
               Ver Personajes
             </a>
             <a
               href="#spells"
-              className="bg-transparent border-2 border-white text-white px-6 py-2 rounded font-semibold hover:bg-white hover:text-purple-600 transition"
+              className="bg-transparent border-2 border-red-400 text-red-200 px-6 py-2 rounded font-semibold hover:bg-red-500 hover:text-white transition"
             >
               Ver Hechizos
             </a>
@@ -60,7 +64,7 @@ export function HomePage() {
 
         {/* Sección de personajes destacados */}
         <section id="characters" className="mb-12">
-          <h2 className="text-3xl font-bold mb-6 text-gray-800">Personajes Destacados</h2>
+          <h2 className="text-3xl font-bold mb-6 text-white">Personajes Destacados</h2>
 
           {/* Pestañas */}
           <div className="flex gap-4 mb-8">
@@ -70,8 +74,8 @@ export function HomePage() {
                 onClick={() => setActiveTab(option.value)}
                 className={`px-6 py-2 rounded-lg font-semibold transition ${
                   activeTab === option.value
-                    ? 'bg-blue-500 text-white'
-                    : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+                    ? 'bg-yellow-600 text-red-100'
+                    : 'bg-white/10 text-red-200 hover:bg-white/20'
                 }`}
               >
                 {option.label}
@@ -94,8 +98,8 @@ export function HomePage() {
         </section>
 
         {/* Información estadística */}
-        <section className="bg-white rounded-lg shadow-lg p-8 mb-12">
-          <h2 className="text-2xl font-bold mb-6 text-gray-800">📊 Estadísticas</h2>
+        <section className="bg-black/60 rounded-lg shadow-lg p-8 mb-12 border border-yellow-500/20">
+          <h2 className="text-2xl font-bold mb-6 text-white">📊 Estadísticas</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-gradient-to-br from-blue-400 to-blue-600 text-white p-6 rounded-lg">
               <h3 className="text-lg font-semibold">Total de Personajes</h3>
@@ -118,22 +122,22 @@ export function HomePage() {
 
         {/* Sección de llamada a acción */}
         <section className="text-center py-12">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">
+          <h2 className="text-2xl font-bold mb-4 text-white">
             ¿Quieres saber más?
           </h2>
-          <p className="text-gray-600 mb-6">
+          <p className="text-white/80 mb-6">
             Navega a través de nuestras páginas para explorar más contenido.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
             <a
               href="/characters"
-              className="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition"
+              className="bg-yellow-600 text-red-100 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-500 transition"
             >
               Todos los Personajes
             </a>
             <a
               href="/spells"
-              className="bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-600 transition"
+              className="bg-black/70 border border-yellow-400 text-red-100 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-500 hover:text-red-900 transition"
             >
               Todos los Hechizos
             </a>
