@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react'; 
 import './App.css';
 import { HomePage, CharactersPage, SpellsPage } from './pages';
 import { Footer } from './components';
