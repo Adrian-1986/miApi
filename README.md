@@ -89,7 +89,7 @@ src/
 
 ## 🌐 Pagina vercel activa:
 
-[ <img width="441" height="757" alt="image" src="https://github.com/user-attachments/assets/f261562a-a35b-4cf7-b19e-21ed4a723725" />](https://miapi.vercel.app/)
+https://miapi.vercel.app/#characters
 
 
 ### Endpoints Principales
