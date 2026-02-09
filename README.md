@@ -87,9 +87,10 @@ src/
 └── index.css            # Estilos globales
 ```
 
-## 🌐 API Consumida
+## 🌐 Pagina vercel activa:
 
-La aplicación consume datos de **HP-API** (https://hp-api.onrender.com/):
+[ <img width="441" height="757" alt="image" src="https://github.com/user-attachments/assets/f261562a-a35b-4cf7-b19e-21ed4a723725" />](https://miapi.vercel.app/)
+
 
 ### Endpoints Principales
 
