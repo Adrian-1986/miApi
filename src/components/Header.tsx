@@ -6,7 +6,7 @@ interface HeaderProps {
 }
 
 /**
- * Componente de encabezado reutilizable
+ * 
  */
 export function Header({ title, subtitle }: HeaderProps) {
   return (

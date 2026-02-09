@@ -11,7 +11,6 @@ export function HomePage() {
 
   const [activeTab, setActiveTab] = useState<'students' | 'staff' | 'all'>('all');
 
-  // Filtrar personajes según la pestaña activa
   let filteredCharacters =
     characters?.filter((char) => Boolean(char.image)).slice(0, 6) || []; // Mostrar solo 6 en la página principal
 
@@ -33,14 +32,12 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-transparent flex flex-col">
-      {/* Encabezado Principal */}
       <Header
         title="Harry Potter API Explorer"
         subtitle="Explora el mundo mágico de Hogwarts"
       />
 
       <Container className="flex-1">
-        {/* Sección destacada */}
         <div className="bg-black/60 text-white rounded-lg p-8 mb-12 shadow-lg border border-yellow-500/20">
           <h2 className="text-3xl font-bold mb-4">🧙‍♂️ ¡Bienvenido al mundo mágico!</h2>
           <p className="text-lg mb-4 text-white/80">
@@ -61,12 +58,8 @@ export function HomePage() {
             </a>
           </div>
         </div>
-
-        {/* Sección de personajes destacados */}
         <section id="characters" className="mb-12">
           <h2 className="text-3xl font-bold mb-6 text-white">Personajes Destacados</h2>
-
-          {/* Pestañas */}
           <div className="flex gap-4 mb-8">
             {tabOptions.map((option) => (
               <button
@@ -82,8 +75,6 @@ export function HomePage() {
               </button>
             ))}
           </div>
-
-          {/* Contenido */}
           {loading && <Loading text="Cargando personajes..." />}
 
           {error && !loading && <Error message={error} />}
@@ -96,8 +87,6 @@ export function HomePage() {
             </div>
           )}
         </section>
-
-        {/* Información estadística */}
         <section className="bg-black/60 rounded-lg shadow-lg p-8 mb-12 border border-yellow-500/20">
           <h2 className="text-2xl font-bold mb-6 text-white">📊 Estadísticas</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -119,8 +108,6 @@ export function HomePage() {
             </div>
           </div>
         </section>
-
-        {/* Sección de llamada a acción */}
         <section className="text-center py-12">
           <h2 className="text-2xl font-bold mb-4 text-white">
             ¿Quieres saber más?

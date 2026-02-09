@@ -3,7 +3,7 @@ interface LoadingProps {
 }
 
 /**
- * Componente de carga reutilizable
+ *
  */
 export function Loading({ text = 'Cargando...' }: LoadingProps) {
   return (

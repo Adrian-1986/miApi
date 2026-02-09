@@ -4,9 +4,7 @@ interface SpellCardProps {
   spell: Spell;
 }
 
-/**
- * Componente para mostrar una tarjeta de hechizo
- */
+
 export function SpellCard({ spell }: SpellCardProps) {
   return (
     <div className="bg-black/60 rounded-lg shadow-md p-4 hover:shadow-lg transition border border-yellow-500/20">

@@ -1,5 +1,5 @@
 /**
- * Archivo índice que exporta todos los componentes
+ * 
  */
 export { Loading } from './Loading';
 export { Error } from './Error';

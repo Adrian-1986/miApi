@@ -4,7 +4,7 @@ interface ErrorProps {
 }
 
 /**
- * Componente de error reutilizable
+ * 
  */
 export function Error({ message = 'Ocurrió un error', onRetry }: ErrorProps) {
   return (

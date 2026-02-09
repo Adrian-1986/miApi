@@ -8,7 +8,7 @@ interface FilterButtonsProps {
 }
 
 /**
- * Componente para botones de filtro reutilizable
+ *
  */
 export function FilterButtons({ options, selected, onSelect, className = '' }: FilterButtonsProps) {
   return (

@@ -1,7 +1,7 @@
 
 
 /**
- * Componente de pie de página
+ *
  */
 export function Footer() {
   return (

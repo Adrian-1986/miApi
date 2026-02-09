@@ -1,5 +1,5 @@
 /**
- * Componente central para la estructura de la aplicación
+ *
  */
 interface ContainerProps {
   children: React.ReactNode;

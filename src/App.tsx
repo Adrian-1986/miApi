@@ -8,7 +8,6 @@ type PageType = 'home' | 'characters' | 'spells';
 function App() {
   const [currentPage, setCurrentPage] = useState<PageType>('home');
 
-  // Sincronizar URL con página actual
   useEffect(() => {
     const handlePopState = () => {
       const hash = window.location.hash.slice(1) || 'home';
@@ -72,14 +71,12 @@ function App() {
         </div>
       </nav>
 
-      {/* Contenido de la página */}
       <main className="flex-1">
         {currentPage === 'home' && <HomePage />}
         {currentPage === 'characters' && <CharactersPage />}
         {currentPage === 'spells' && <SpellsPage />}
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );
