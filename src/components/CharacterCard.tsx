@@ -82,3 +82,4 @@ export function CharacterCard({ character }: CharacterCardProps) {
     </div>
   );
 }
+
